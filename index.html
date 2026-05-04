@@ -1,0 +1,1848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Algorithms — Study Hub</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #06050f;
+  --bg2: #0d0c1e;
+  --bg3: #12112a;
+  --bg4: #181733;
+  --card: #14132b;
+  --border: rgba(120,100,255,0.18);
+  --border2: rgba(120,100,255,0.35);
+  --purple: #7c5cfc;
+  --purple-light: #a78bfa;
+  --purple-dim: rgba(124,92,252,0.15);
+  --blue: #3b82f6;
+  --blue-light: #93c5fd;
+  --cyan: #22d3ee;
+  --pink: #ec4899;
+  --mint: #34d399;
+  --amber: #f59e0b;
+  --text: #e2e0f5;
+  --text2: #9d9bbf;
+  --text3: #5e5c80;
+  --glow-purple: 0 0 20px rgba(124,92,252,0.3);
+  --glow-blue: 0 0 20px rgba(59,130,246,0.25);
+  --glow-cyan: 0 0 20px rgba(34,211,238,0.25);
+  --font-main: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'Syne', sans-serif;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: var(--font-main);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* STARS BACKGROUND */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1px 1px at 25% 40%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 50% 8%, rgba(255,255,255,0.7) 0%, transparent 100%),
+    radial-gradient(1px 1px at 75% 25%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 90% 60%, rgba(255,255,255,0.6) 0%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 35% 70%, rgba(255,255,255,0.5) 0%, transparent 100%),
+    radial-gradient(1px 1px at 60% 85%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 85% 90%, rgba(255,255,255,0.3) 0%, transparent 100%),
+    radial-gradient(1px 1px at 15% 90%, rgba(255,255,255,0.4) 0%, transparent 100%),
+    radial-gradient(2px 2px at 40% 50%, rgba(167,139,250,0.4) 0%, transparent 100%),
+    radial-gradient(1px 1px at 70% 45%, rgba(124,92,252,0.3) 0%, transparent 100%),
+    radial-gradient(80px 80px at 20% 20%, rgba(124,92,252,0.06) 0%, transparent 100%),
+    radial-gradient(120px 120px at 80% 70%, rgba(59,130,246,0.05) 0%, transparent 100%),
+    radial-gradient(60px 60px at 50% 40%, rgba(34,211,238,0.04) 0%, transparent 100%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* HEADER */
+header {
+  text-align:center;
+  padding: 3rem 1rem 2rem;
+  position: relative;
+  z-index: 2;
+}
+.header-eyebrow {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  font-family: var(--font-mono);
+  font-size:11px;
+  font-weight:500;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color: var(--purple-light);
+  border:1px solid var(--border2);
+  border-radius:100px;
+  padding:6px 16px;
+  margin-bottom:1.2rem;
+  background: rgba(124,92,252,0.08);
+}
+header h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 800;
+  letter-spacing:-1px;
+  background: linear-gradient(135deg, #a78bfa 0%, #7c5cfc 35%, #3b82f6 70%, #22d3ee 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  line-height:1.1;
+  margin-bottom:0.6rem;
+}
+header p {
+  color: var(--text2);
+  font-size:1rem;
+  font-weight:400;
+  max-width:500px;
+  margin:0 auto;
+  line-height:1.6;
+}
+.nebula {
+  position:absolute;
+  border-radius:50%;
+  filter:blur(60px);
+  pointer-events:none;
+  z-index:0;
+}
+.nebula-1 { width:300px;height:200px;background:rgba(124,92,252,0.12);top:-40px;left:10%;transform:rotate(-20deg); }
+.nebula-2 { width:250px;height:180px;background:rgba(59,130,246,0.08);top:0;right:8%;transform:rotate(15deg); }
+
+/* TABS */
+.tabs-nav {
+  display:flex;
+  justify-content:center;
+  gap:6px;
+  padding: 0 1rem 2.5rem;
+  flex-wrap:wrap;
+  position:relative;
+  z-index:2;
+}
+.tab-btn {
+  font-family: var(--font-main);
+  font-size:0.82rem;
+  font-weight:600;
+  padding:8px 18px;
+  border-radius:100px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:all 0.25s;
+  background: var(--bg3);
+  color: var(--text2);
+  letter-spacing:0.3px;
+}
+.tab-btn:hover:not(.active) {
+  border-color: var(--border2);
+  color: var(--purple-light);
+  background: var(--purple-dim);
+}
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--purple), var(--blue));
+  border-color:transparent;
+  color:#fff;
+  box-shadow: var(--glow-purple);
+}
+
+/* CONTENT AREA */
+.tab-content { display:none; padding: 0 1rem 4rem; max-width:960px; margin:0 auto; position:relative; z-index:2; }
+.tab-content.active { display:block; animation: fadeUp 0.35s ease; }
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+/* ═══════════════════════════════════
+   TODO / CHECKLIST
+═══════════════════════════════════ */
+.overall-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius:16px;
+  padding:1.25rem 1.5rem;
+  margin-bottom:1.5rem;
+}
+.overall-card .oc-top { display:flex;justify-content:space-between;align-items:center;margin-bottom:10px; }
+.overall-card .oc-title { font-weight:700;font-size:1rem;color:var(--text); }
+.overall-card .oc-count { font-family:var(--font-mono);font-size:0.82rem;color:var(--purple-light); }
+.pbar-track { background:rgba(255,255,255,0.07);border-radius:100px;height:6px;overflow:hidden; }
+.pbar-fill { height:100%;border-radius:100px;background:linear-gradient(90deg,var(--purple),var(--cyan));transition:width 0.5s ease; }
+
+.todo-card {
+  background: var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:1.2rem;
+}
+.todo-card-header {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin-bottom:1rem;
+  padding-bottom:0.8rem;
+  border-bottom:1px solid var(--border);
+  flex-wrap:wrap;
+}
+.todo-card-header .tc-title { font-weight:700;font-size:0.95rem;flex:1; }
+.tc-badge {
+  font-family:var(--font-mono);
+  font-size:0.7rem;
+  font-weight:600;
+  padding:3px 10px;
+  border-radius:100px;
+  letter-spacing:0.5px;
+}
+.badge-purple { background:rgba(124,92,252,0.2);color:var(--purple-light);border:1px solid rgba(124,92,252,0.3); }
+.badge-blue   { background:rgba(59,130,246,0.15);color:var(--blue-light);border:1px solid rgba(59,130,246,0.25); }
+.badge-cyan   { background:rgba(34,211,238,0.12);color:var(--cyan);border:1px solid rgba(34,211,238,0.2); }
+.badge-pink   { background:rgba(236,72,153,0.12);color:var(--pink);border:1px solid rgba(236,72,153,0.2); }
+.badge-mint   { background:rgba(52,211,153,0.12);color:var(--mint);border:1px solid rgba(52,211,153,0.2); }
+
+.todo-item {
+  display:flex;
+  align-items:flex-start;
+  gap:12px;
+  padding:9px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+  cursor:pointer;
+}
+.todo-item:last-child { border-bottom:none; }
+.todo-check-box {
+  appearance:none;
+  width:20px;height:20px;min-width:20px;
+  border-radius:6px;
+  border:1.5px solid var(--border2);
+  cursor:pointer;
+  position:relative;
+  margin-top:2px;
+  transition:all 0.2s;
+  background:transparent;
+}
+.todo-check-box:checked {
+  background: linear-gradient(135deg,var(--purple),var(--blue));
+  border-color:transparent;
+}
+.todo-check-box:checked::after {
+  content:'✓';
+  position:absolute;
+  color:#fff;
+  font-size:11px;
+  font-weight:700;
+  top:50%;left:50%;
+  transform:translate(-50%,-50%);
+}
+.todo-label {
+  font-size:0.9rem;
+  font-weight:500;
+  color:var(--text);
+  line-height:1.5;
+  transition:all 0.2s;
+}
+.todo-check-box:checked ~ .todo-label { color:var(--text3); text-decoration:line-through; }
+.sec-pbar { margin-top:8px; }
+
+/* ═══════════════════════════════════
+   ALGO TAB
+═══════════════════════════════════ */
+.algo-nav {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  margin-bottom:1.5rem;
+}
+.algo-pill {
+  font-family:var(--font-mono);
+  font-size:0.75rem;
+  font-weight:500;
+  padding:6px 14px;
+  border-radius:100px;
+  border:1px solid var(--border);
+  background:var(--bg3);
+  color:var(--text2);
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.algo-pill.active, .algo-pill:hover {
+  background:var(--purple-dim);
+  border-color:var(--border2);
+  color:var(--purple-light);
+}
+
+.algo-block { display:none; }
+.algo-block.active { display:block; animation: fadeUp 0.3s ease; }
+
+.algo-header {
+  background: linear-gradient(135deg, rgba(124,92,252,0.15), rgba(59,130,246,0.1));
+  border:1px solid var(--border2);
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:1.2rem;
+}
+.algo-header h2 {
+  font-family:var(--font-display);
+  font-size:1.6rem;
+  font-weight:800;
+  background: linear-gradient(135deg,var(--purple-light),var(--cyan));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:0.5rem;
+}
+.algo-header p { color:var(--text2);font-size:0.92rem;line-height:1.7; }
+
+.section-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:1.2rem;
+  overflow:hidden;
+}
+.section-card-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:1rem 1.25rem;
+  cursor:pointer;
+  user-select:none;
+  border-bottom:1px solid transparent;
+  transition:border-color 0.2s;
+}
+.section-card.open .section-card-head { border-bottom-color:var(--border); }
+.section-card-head .sc-title {
+  font-weight:700;
+  font-size:0.95rem;
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.sc-arrow {
+  font-size:0.8rem;
+  color:var(--text3);
+  transition:transform 0.25s;
+}
+.section-card.open .sc-arrow { transform:rotate(180deg); }
+.section-card-body {
+  max-height:0;
+  overflow:hidden;
+  transition:max-height 0.4s ease;
+  padding:0 1.25rem;
+}
+.section-card.open .section-card-body { max-height:6000px; padding:1.25rem; }
+
+.algo-text { font-size:0.9rem;color:var(--text2);line-height:1.8; }
+.algo-text strong { color:var(--purple-light);font-weight:600; }
+.algo-text em { color:var(--cyan);font-style:normal;font-weight:500; }
+
+.info-grid { display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0; }
+.info-box {
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:10px 14px;
+}
+.info-box .ib-label { font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px; }
+.info-box .ib-val { font-size:0.9rem;font-weight:600;color:var(--text); }
+
+.steps-list { margin:12px 0; }
+.step-item {
+  display:flex;
+  gap:14px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.step-item:last-child { border-bottom:none; }
+.step-num {
+  width:26px;height:26px;min-width:26px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.72rem;font-weight:700;color:#fff;
+  margin-top:2px;
+}
+.step-content { font-size:0.88rem;color:var(--text2);line-height:1.6; }
+.step-content strong { color:var(--text);font-weight:600; }
+
+/* CODE BLOCK */
+.code-wrap {
+  background:#090818;
+  border:1px solid rgba(124,92,252,0.25);
+  border-radius:12px;
+  overflow:hidden;
+  margin:12px 0;
+}
+.code-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:8px 14px;
+  background:rgba(124,92,252,0.1);
+  border-bottom:1px solid rgba(124,92,252,0.15);
+}
+.code-lang { font-family:var(--font-mono);font-size:0.72rem;color:var(--purple-light);font-weight:600;letter-spacing:1px;text-transform:uppercase; }
+.copy-btn {
+  font-family:var(--font-mono);
+  font-size:0.68rem;
+  font-weight:500;
+  color:var(--text3);
+  background:none;
+  border:1px solid var(--border);
+  border-radius:6px;
+  padding:3px 10px;
+  cursor:pointer;
+  transition:all 0.2s;
+}
+.copy-btn:hover { color:var(--purple-light);border-color:var(--border2); }
+pre {
+  padding:1.25rem;
+  overflow-x:auto;
+  font-family:var(--font-mono);
+  font-size:0.82rem;
+  line-height:1.8;
+  color:#c9d1d9;
+}
+pre .kw { color:#ff79c6; } /* keyword */
+pre .fn { color:#bd93f9; } /* function */
+pre .st { color:#f1fa8c; } /* string */
+pre .cm { color:#6272a4; font-style:italic; } /* comment */
+pre .nu { color:#f8f8f2; } /* number */
+pre .cl { color:#8be9fd; } /* class */
+pre .op { color:#ff6e6e; } /* operator */
+pre .de { color:#50fa7b; } /* decorator */
+pre .ty { color:#ffb86c; } /* type/import */
+
+/* ═══════════════════════════════════
+   VISUALIZATION TAB
+═══════════════════════════════════ */
+.viz-nav { display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem; }
+.viz-pill {
+  font-family:var(--font-mono);font-size:0.75rem;font-weight:500;
+  padding:6px 14px;border-radius:100px;border:1px solid var(--border);
+  background:var(--bg3);color:var(--text2);cursor:pointer;transition:all 0.2s;
+}
+.viz-pill.active,.viz-pill:hover { background:var(--purple-dim);border-color:var(--border2);color:var(--purple-light); }
+
+.viz-block { display:none; }
+.viz-block.active { display:block; animation:fadeUp 0.3s ease; }
+
+.viz-canvas-wrap {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:1.5rem;
+  margin-bottom:1.2rem;
+}
+.viz-title { font-weight:700;font-size:1rem;margin-bottom:0.5rem;color:var(--text); }
+.viz-desc { font-size:0.85rem;color:var(--text2);margin-bottom:1.2rem;line-height:1.6; }
+
+.viz-controls {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:1rem;
+}
+.viz-btn {
+  font-family:var(--font-main);font-size:0.82rem;font-weight:600;
+  padding:7px 18px;border-radius:8px;border:1px solid var(--border);
+  cursor:pointer;transition:all 0.2s;background:var(--bg3);color:var(--text2);
+}
+.viz-btn.primary {
+  background:linear-gradient(135deg,var(--purple),var(--blue));
+  border-color:transparent;color:#fff;
+  box-shadow:var(--glow-purple);
+}
+.viz-btn:hover:not(.primary) { background:var(--purple-dim);border-color:var(--border2);color:var(--purple-light); }
+.viz-btn:disabled { opacity:0.4;cursor:not-allowed; }
+
+.speed-label { font-size:0.78rem;color:var(--text3);font-family:var(--font-mono); }
+input[type=range].viz-range {
+  accent-color:var(--purple);width:100px;cursor:pointer;
+}
+
+.canvas-area {
+  background:#05040f;
+  border:1px solid var(--border);
+  border-radius:10px;
+  min-height:220px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  position:relative;
+}
+canvas.viz-c { display:block;width:100%;height:100%; }
+
+.viz-legend {
+  display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;
+}
+.legend-item {
+  display:flex;align-items:center;gap:6px;
+  font-size:0.75rem;color:var(--text2);font-family:var(--font-mono);
+}
+.legend-dot {
+  width:10px;height:10px;border-radius:50%;flex-shrink:0;
+}
+
+.stat-row {
+  display:flex;gap:10px;flex-wrap:wrap;margin-top:10px;
+}
+.stat-chip {
+  font-family:var(--font-mono);font-size:0.75rem;font-weight:500;
+  padding:4px 12px;border-radius:100px;background:var(--bg3);
+  border:1px solid var(--border);color:var(--text2);
+}
+.stat-chip span { color:var(--purple-light);font-weight:600; }
+
+/* ═══════════════════════════════════
+   REVISION TAB
+═══════════════════════════════════ */
+.rev-card {
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:1rem;
+  overflow:hidden;
+}
+.rev-head {
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem 1.25rem;cursor:pointer;user-select:none;
+  border-bottom:1px solid transparent;transition:border-color 0.2s;
+}
+.rev-card.open .rev-head { border-bottom-color:var(--border); }
+.rev-head-title { font-weight:700;font-size:0.95rem;display:flex;align-items:center;gap:8px; }
+.rev-arrow { font-size:0.8rem;color:var(--text3);transition:transform 0.25s; }
+.rev-card.open .rev-arrow { transform:rotate(180deg); }
+.rev-body { max-height:0;overflow:hidden;transition:max-height 0.4s ease; }
+.rev-card.open .rev-body { max-height:3000px; }
+.rev-body-inner { padding:1.25rem; }
+
+.rev-point {
+  display:flex;gap:12px;padding:8px 0;
+  border-bottom:1px solid rgba(255,255,255,0.04);font-size:0.88rem;line-height:1.6;
+}
+.rev-point:last-child { border-bottom:none; }
+.rev-dot {
+  width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:7px;
+}
+.rev-point-content { color:var(--text2); }
+.rev-point-content strong { color:var(--purple-light);font-weight:600; }
+.rev-point-content code {
+  font-family:var(--font-mono);font-size:0.78rem;
+  background:rgba(124,92,252,0.15);padding:1px 6px;border-radius:4px;
+  color:var(--purple-light);
+}
+
+.complexity-table {
+  width:100%;border-collapse:collapse;margin:1rem 0;font-size:0.82rem;
+}
+.complexity-table th {
+  background:rgba(124,92,252,0.12);
+  color:var(--purple-light);
+  padding:8px 12px;text-align:left;font-weight:600;
+  border:1px solid var(--border);font-family:var(--font-mono);
+}
+.complexity-table td {
+  padding:8px 12px;border:1px solid rgba(255,255,255,0.05);
+  color:var(--text2);
+}
+.complexity-table tr:hover td { background:rgba(124,92,252,0.05); }
+
+/* Scrollbar */
+::-webkit-scrollbar { width:6px;height:6px; }
+::-webkit-scrollbar-track { background:var(--bg2); }
+::-webkit-scrollbar-thumb { background:rgba(124,92,252,0.4);border-radius:3px; }
+</style>
+</head>
+<body>
+
+<div class="nebula nebula-1"></div>
+<div class="nebula nebula-2"></div>
+
+<header>
+  <div class="header-eyebrow">⬡ &nbsp; Parallel Computing</div>
+  <h1>Parallel Algorithms<br>Study Hub</h1>
+  <p>DFS · BFS · Bubble Sort · Merge Sort · Sum / Min / Max — visualized, coded, explained</p>
+</header>
+
+<div class="tabs-nav">
+  <button class="tab-btn active" data-tab="todo" onclick="switchTab('todo')">✅ Checklist</button>
+  <button class="tab-btn" data-tab="algo" onclick="switchTab('algo')">⚙️ Algorithms + Code</button>
+  <button class="tab-btn" data-tab="viz" onclick="switchTab('viz')">🎬 Visualize</button>
+  <button class="tab-btn" data-tab="revision" onclick="switchTab('revision')">📖 Revision</button>
+</div>
+
+<!-- ══════════════════════════════════════════
+     CHECKLIST TAB
+══════════════════════════════════════════ -->
+<div id="tab-todo" class="tab-content active">
+
+  <div class="overall-card">
+    <div class="oc-top">
+      <span class="oc-title">Overall Progress</span>
+      <span class="oc-count" id="oc-count">0 / 0 done</span>
+    </div>
+    <div class="pbar-track"><div class="pbar-fill" id="oc-bar" style="width:0%"></div></div>
+  </div>
+
+  <!-- Parallel DFS -->
+  <div class="todo-card">
+    <div class="todo-card-header">
+      <span style="font-size:1.1rem">🔵</span>
+      <span class="tc-title">Parallel DFS (Depth-First Search)</span>
+      <span class="tc-badge badge-purple">6 topics</span>
+    </div>
+    <div class="sec-pbar pbar-track"><div class="pbar-fill" id="pbar-dfs" style="width:0%"></div></div>
+    <p style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin:4px 0 10px;" id="plabel-dfs">0 / 6</p>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Sequential DFS review — stack, visited array</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Why parallelizing DFS is hard (dependencies, race conditions)</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Parallel DFS strategy — thread pool per subtree</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Python implementation with threading</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Work stealing for load balancing</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="dfs" onchange="updateTodo()"><span class="todo-label">Complexity analysis — T(n), W(n), Brent's theorem</span></label>
+  </div>
+
+  <!-- Parallel BFS -->
+  <div class="todo-card">
+    <div class="todo-card-header">
+      <span style="font-size:1.1rem">🟢</span>
+      <span class="tc-title">Parallel BFS (Breadth-First Search)</span>
+      <span class="tc-badge badge-mint">6 topics</span>
+    </div>
+    <div class="sec-pbar pbar-track"><div class="pbar-fill" id="pbar-bfs" style="width:0%"></div></div>
+    <p style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin:4px 0 10px;" id="plabel-bfs">0 / 6</p>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Sequential BFS — queue, level-by-level traversal</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Level-synchronous parallel BFS concept</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Python implementation — multiprocessing per frontier</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Graph partitioning and distributed BFS</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Barrier synchronization between levels</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bfs" onchange="updateTodo()"><span class="todo-label">Complexity O(D × T_level) analysis</span></label>
+  </div>
+
+  <!-- Parallel Bubble Sort -->
+  <div class="todo-card">
+    <div class="todo-card-header">
+      <span style="font-size:1.1rem">🟣</span>
+      <span class="tc-title">Parallel Bubble Sort (Odd-Even Transposition)</span>
+      <span class="tc-badge badge-purple">5 topics</span>
+    </div>
+    <div class="sec-pbar pbar-track"><div class="pbar-fill" id="pbar-bsort" style="width:0%"></div></div>
+    <p style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin:4px 0 10px;" id="plabel-bsort">0 / 5</p>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bsort" onchange="updateTodo()"><span class="todo-label">Odd-even transposition sort — rounds concept</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bsort" onchange="updateTodo()"><span class="todo-label">Python threading implementation with barrier</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bsort" onchange="updateTodo()"><span class="todo-label">Why n rounds always sorts n elements</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bsort" onchange="updateTodo()"><span class="todo-label">Speedup analysis — O(n) parallel vs O(n²) sequential</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="bsort" onchange="updateTodo()"><span class="todo-label">Comparison with parallel merge sort</span></label>
+  </div>
+
+  <!-- Parallel Merge Sort -->
+  <div class="todo-card">
+    <div class="todo-card-header">
+      <span style="font-size:1.1rem">🔶</span>
+      <span class="tc-title">Parallel Merge Sort</span>
+      <span class="tc-badge badge-blue">6 topics</span>
+    </div>
+    <div class="sec-pbar pbar-track"><div class="pbar-fill" id="pbar-msort" style="width:0%"></div></div>
+    <p style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin:4px 0 10px;" id="plabel-msort">0 / 6</p>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Divide-and-conquer tree and parallel recursion</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Python concurrent.futures implementation</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Parallel merge phase — binary search partitioning</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Work W(n) = O(n log n), Depth T(n) = O(log² n)</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Master theorem for parallel recurrences</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="msort" onchange="updateTodo()"><span class="todo-label">Practical speedup with p processors</span></label>
+  </div>
+
+  <!-- Parallel Sum/Min/Max -->
+  <div class="todo-card">
+    <div class="todo-card-header">
+      <span style="font-size:1.1rem">🔷</span>
+      <span class="tc-title">Parallel Sum / Min / Max (Reduction)</span>
+      <span class="tc-badge badge-cyan">5 topics</span>
+    </div>
+    <div class="sec-pbar pbar-track"><div class="pbar-fill" id="pbar-red" style="width:0%"></div></div>
+    <p style="font-size:0.72rem;color:var(--text3);font-family:var(--font-mono);margin:4px 0 10px;" id="plabel-red">0 / 5</p>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="red" onchange="updateTodo()"><span class="todo-label">Reduction tree concept — log n depth</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="red" onchange="updateTodo()"><span class="todo-label">Python multiprocessing.Pool with chunk-based reduction</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="red" onchange="updateTodo()"><span class="todo-label">Prefix sum (scan) — inclusive and exclusive</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="red" onchange="updateTodo()"><span class="todo-label">Work optimal analysis: W(n)=O(n), T(n)=O(log n)</span></label>
+    <label class="todo-item"><input type="checkbox" class="todo-check-box" data-sec="red" onchange="updateTodo()"><span class="todo-label">Applying reduction to other operations (AND, OR, XOR)</span></label>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     ALGORITHMS + CODE TAB
+══════════════════════════════════════════ -->
+<div id="tab-algo" class="tab-content">
+
+  <div class="algo-nav">
+    <button class="algo-pill active" onclick="switchAlgo('dfs')">Parallel DFS</button>
+    <button class="algo-pill" onclick="switchAlgo('bfs')">Parallel BFS</button>
+    <button class="algo-pill" onclick="switchAlgo('bsort')">Parallel Bubble Sort</button>
+    <button class="algo-pill" onclick="switchAlgo('msort')">Parallel Merge Sort</button>
+    <button class="algo-pill" onclick="switchAlgo('red')">Parallel Reduction</button>
+  </div>
+
+  <!-- ─── PARALLEL DFS ─── -->
+  <div class="algo-block active" id="algo-dfs">
+    <div class="algo-header">
+      <h2>Parallel DFS</h2>
+      <p>Sequential DFS explores one path at a time. Parallel DFS assigns independent subtrees to different threads or processes, exploring multiple branches simultaneously — drastically cutting time for large sparse graphs.</p>
+    </div>
+
+    <div class="section-card open">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">📐 Algorithm + Complexity</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="algo-text">
+          <strong>Core idea:</strong> When DFS first visits a node with multiple unvisited neighbors, spawn a separate thread for each neighbor's subtree. Each thread runs an independent DFS over its own subgraph using a local visited set; results are merged at the end.
+        </div>
+        <div class="info-grid" style="margin-top:12px;">
+          <div class="info-box"><div class="ib-label">Work W(n)</div><div class="ib-val">O(V + E)</div></div>
+          <div class="info-box"><div class="ib-label">Depth T(n)</div><div class="ib-val">O(diameter)</div></div>
+          <div class="info-box"><div class="ib-label">Speedup</div><div class="ib-val">Up to W/T∞</div></div>
+          <div class="info-box"><div class="ib-label">Space</div><div class="ib-val">O(V × threads)</div></div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Shared visited set</strong> — use a thread-safe set (with locks) to track visited nodes globally.</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Spawn threads</strong> — at each unvisited neighbor, submit a new task to the thread pool.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Lock on visit</strong> — check-and-set visited inside a lock to prevent duplicate exploration.</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Collect results</strong> — join all futures/threads; merge result lists into a global order.</div></div>
+          <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Load balance</strong> — limit max threads; use work-stealing when subtrees are unequal.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">🐍 Python Code</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="ty">concurrent.futures</span> <span class="kw">import</span> ThreadPoolExecutor, wait
+<span class="kw">import</span> <span class="ty">threading</span>
+
+<span class="kw">def</span> <span class="fn">parallel_dfs</span>(graph, start, max_workers=<span class="nu">4</span>):
+    <span class="st">"""Parallel DFS using thread pool; explores subtrees concurrently."""</span>
+    visited = <span class="fn">set</span>()
+    lock    = threading.Lock()
+    order   = []
+    executor = ThreadPoolExecutor(max_workers=max_workers)
+    futures  = []
+
+    <span class="kw">def</span> <span class="fn">dfs_task</span>(node):
+        <span class="kw">with</span> lock:
+            <span class="kw">if</span> node <span class="kw">in</span> visited:
+                <span class="kw">return</span>
+            visited.add(node)
+            order.append(node)
+        <span class="cm"># Spawn child tasks for each unvisited neighbour</span>
+        child_futures = []
+        <span class="kw">for</span> neighbour <span class="kw">in</span> graph.get(node, []):
+            <span class="kw">with</span> lock:
+                <span class="kw">if</span> neighbour <span class="kw">not in</span> visited:
+                    f = executor.submit(dfs_task, neighbour)
+                    child_futures.append(f)
+        wait(child_futures)  <span class="cm"># wait for all subtrees</span>
+
+    root_future = executor.submit(dfs_task, start)
+    root_future.result()
+    executor.shutdown(wait=<span class="kw">True</span>)
+    <span class="kw">return</span> order
+
+<span class="cm"># ── Example Usage ────────────────────────────────</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    graph = {
+        <span class="st">'A'</span>: [<span class="st">'B'</span>, <span class="st">'C'</span>, <span class="st">'D'</span>],
+        <span class="st">'B'</span>: [<span class="st">'E'</span>, <span class="st">'F'</span>],
+        <span class="st">'C'</span>: [<span class="st">'G'</span>],
+        <span class="st">'D'</span>: [<span class="st">'H'</span>],
+        <span class="st">'E'</span>: [], <span class="st">'F'</span>: [], <span class="st">'G'</span>: [], <span class="st">'H'</span>: []
+    }
+    result = parallel_dfs(graph, <span class="st">'A'</span>, max_workers=<span class="nu">4</span>)
+    <span class="fn">print</span>(<span class="st">"DFS order:"</span>, result)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PARALLEL BFS ─── -->
+  <div class="algo-block" id="algo-bfs">
+    <div class="algo-header">
+      <h2>Parallel BFS</h2>
+      <p>Level-synchronous BFS processes all nodes at the same distance (frontier) in parallel, then synchronizes before moving to the next level. This is the most natural parallelization of BFS.</p>
+    </div>
+
+    <div class="section-card open">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">📐 Algorithm + Complexity</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="algo-text">
+          <strong>Core idea:</strong> Maintain a <em>current frontier</em> list. All neighbors of all frontier nodes are explored in parallel. The next frontier is computed atomically. A barrier separates each level.
+        </div>
+        <div class="info-grid" style="margin-top:12px;">
+          <div class="info-box"><div class="ib-label">Work W(n)</div><div class="ib-val">O(V + E)</div></div>
+          <div class="info-box"><div class="ib-label">Depth T(n)</div><div class="ib-val">O(D × T_level)</div></div>
+          <div class="info-box"><div class="ib-label">D = diameter</div><div class="ib-val">levels</div></div>
+          <div class="info-box"><div class="ib-label">Space</div><div class="ib-val">O(V + E)</div></div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Initialize frontier</strong> = [start], visited = {start}</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Parallel expand</strong> — for each node in frontier, spawn a thread to collect its unvisited neighbors.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Merge next frontier</strong> — atomically union all neighbor lists; deduplicate using thread-safe set.</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Barrier sync</strong> — all threads must finish processing current level before the next level begins.</div></div>
+          <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>Repeat</strong> until frontier is empty.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">🐍 Python Code</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="ty">concurrent.futures</span> <span class="kw">import</span> ThreadPoolExecutor, as_completed
+<span class="kw">import</span> <span class="ty">threading</span>
+
+<span class="kw">def</span> <span class="fn">parallel_bfs</span>(graph, start, max_workers=<span class="nu">4</span>):
+    <span class="st">"""Level-synchronous parallel BFS."""</span>
+    visited  = {start}
+    frontier = [start]
+    levels   = []
+    lock     = threading.Lock()
+
+    <span class="kw">with</span> ThreadPoolExecutor(max_workers=max_workers) <span class="kw">as</span> executor:
+        <span class="kw">while</span> frontier:
+            levels.append(<span class="fn">list</span>(frontier))
+            next_frontier = []
+
+            <span class="kw">def</span> <span class="fn">expand</span>(node):
+                local = []
+                <span class="kw">for</span> nb <span class="kw">in</span> graph.get(node, []):
+                    <span class="kw">with</span> lock:
+                        <span class="kw">if</span> nb <span class="kw">not in</span> visited:
+                            visited.add(nb)
+                            local.append(nb)
+                <span class="kw">return</span> local
+
+            futures = {executor.submit(expand, n): n <span class="kw">for</span> n <span class="kw">in</span> frontier}
+            <span class="kw">for</span> fut <span class="kw">in</span> as_completed(futures):
+                next_frontier.extend(fut.result())
+
+            frontier = next_frontier  <span class="cm"># barrier: all level k done before k+1</span>
+
+    <span class="kw">return</span> levels  <span class="cm"># list of lists, one per BFS level</span>
+
+<span class="cm"># ── Example Usage ────────────────────────────────</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    graph = {
+        <span class="nu">0</span>: [<span class="nu">1</span>, <span class="nu">2</span>], <span class="nu">1</span>: [<span class="nu">3</span>, <span class="nu">4</span>], <span class="nu">2</span>: [<span class="nu">5</span>],
+        <span class="nu">3</span>: [], <span class="nu">4</span>: [<span class="nu">6</span>], <span class="nu">5</span>: [], <span class="nu">6</span>: []
+    }
+    <span class="kw">for</span> lvl, nodes <span class="kw">in</span> <span class="fn">enumerate</span>(parallel_bfs(graph, <span class="nu">0</span>)):
+        <span class="fn">print</span>(<span class="fn">f</span><span class="st">"Level {lvl}: {nodes}"</span>)</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PARALLEL BUBBLE SORT ─── -->
+  <div class="algo-block" id="algo-bsort">
+    <div class="algo-header">
+      <h2>Parallel Bubble Sort</h2>
+      <p>Odd-Even Transposition Sort is the parallel adaptation of bubble sort. In each round, all odd-indexed pairs compare-swap simultaneously, then all even-indexed pairs do the same. After n rounds the array is sorted.</p>
+    </div>
+
+    <div class="section-card open">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">📐 Algorithm + Complexity</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="algo-text">
+          <strong>Core idea:</strong> Alternate between odd and even phases. In each phase, all adjacent pairs at the specified offset compare-and-swap in parallel. No two pairs share an element so no race conditions.
+        </div>
+        <div class="info-grid" style="margin-top:12px;">
+          <div class="info-box"><div class="ib-label">Sequential</div><div class="ib-val">O(n²)</div></div>
+          <div class="info-box"><div class="ib-label">Parallel Time</div><div class="ib-val">O(n)</div></div>
+          <div class="info-box"><div class="ib-label">Work W(n)</div><div class="ib-val">O(n²)</div></div>
+          <div class="info-box"><div class="ib-label">Processors</div><div class="ib-val">n/2</div></div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>n rounds</strong> guaranteed to sort any n-element array.</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Odd round</strong> — compare (a[1],a[2]), (a[3],a[4]), ... all in parallel.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Even round</strong> — compare (a[0],a[1]), (a[2],a[3]), ... all in parallel.</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Barrier after each round</strong> — all swaps in round k must finish before round k+1 starts.</div></div>
+          <div class="step-item"><div class="step-num">5</div><div class="step-content"><strong>No locks needed</strong> — disjoint pairs ensure conflict-free parallel compare-swap.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">🐍 Python Code</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="ty">concurrent.futures</span> <span class="kw">import</span> ThreadPoolExecutor, wait
+<span class="kw">import</span> <span class="ty">threading</span>
+
+<span class="kw">def</span> <span class="fn">odd_even_sort</span>(arr, max_workers=<span class="nu">4</span>):
+    <span class="st">"""Odd-Even Transposition Sort — parallel bubble sort."""</span>
+    n = <span class="fn">len</span>(arr)
+    barrier = threading.Barrier(max_workers)  <span class="cm"># sync between rounds</span>
+
+    <span class="kw">def</span> <span class="fn">compare_swap</span>(pairs):
+        <span class="st">"""Swap each (i, i+1) pair if out of order."""</span>
+        <span class="kw">for</span> i <span class="kw">in</span> pairs:
+            <span class="kw">if</span> arr[i] > arr[i+<span class="nu">1</span>]:
+                arr[i], arr[i+<span class="nu">1</span>] = arr[i+<span class="nu">1</span>], arr[i]
+
+    <span class="kw">with</span> ThreadPoolExecutor(max_workers=max_workers) <span class="kw">as</span> ex:
+        <span class="kw">for</span> rnd <span class="kw">in</span> <span class="fn">range</span>(n):
+            start = rnd % <span class="nu">2</span>          <span class="cm"># 1 = odd round, 0 = even round</span>
+            pairs = <span class="fn">list</span>(<span class="fn">range</span>(start, n - <span class="nu">1</span>, <span class="nu">2</span>))
+
+            <span class="cm"># Split pairs evenly across workers</span>
+            chunk = <span class="fn">max</span>(<span class="nu">1</span>, <span class="fn">len</span>(pairs) // max_workers)
+            chunks = [pairs[i:i+chunk] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">0</span>, <span class="fn">len</span>(pairs), chunk)]
+            futures = [ex.submit(compare_swap, c) <span class="kw">for</span> c <span class="kw">in</span> chunks]
+            wait(futures)             <span class="cm"># barrier: all swaps done before next round</span>
+    <span class="kw">return</span> arr
+
+<span class="cm"># ── Example Usage ────────────────────────────────</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    data = [<span class="nu">8</span>, <span class="nu">3</span>, <span class="nu">5</span>, <span class="nu">1</span>, <span class="nu">9</span>, <span class="nu">2</span>, <span class="nu">7</span>, <span class="nu">4</span>, <span class="nu">6</span>]
+    <span class="fn">print</span>(<span class="st">"Sorted:"</span>, odd_even_sort(data))
+    <span class="cm"># Output: [1, 2, 3, 4, 5, 6, 7, 8, 9]</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PARALLEL MERGE SORT ─── -->
+  <div class="algo-block" id="algo-msort">
+    <div class="algo-header">
+      <h2>Parallel Merge Sort</h2>
+      <p>Merge sort's divide phase is trivially parallel — two halves are sorted concurrently using recursion. With a parallel merge (via binary search partitioning), the entire algorithm achieves O(log² n) depth — near-optimal for comparison sorts.</p>
+    </div>
+
+    <div class="section-card open">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">📐 Algorithm + Complexity</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="algo-text">
+          <strong>Core idea:</strong> Recursively divide array into halves, submit each half as an independent task to the thread pool. When both halves return sorted, merge them (sequentially or in parallel).
+        </div>
+        <div class="info-grid" style="margin-top:12px;">
+          <div class="info-box"><div class="ib-label">Work W(n)</div><div class="ib-val">O(n log n)</div></div>
+          <div class="info-box"><div class="ib-label">Depth T(n)</div><div class="ib-val">O(log² n)</div></div>
+          <div class="info-box"><div class="ib-label">Sequential</div><div class="ib-val">O(n log n)</div></div>
+          <div class="info-box"><div class="ib-label">Speedup</div><div class="ib-val">O(n / log n)</div></div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Base case</strong>: if len ≤ threshold, sort sequentially (avoids thread overhead for tiny arrays).</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Fork</strong>: submit left-half and right-half as futures to the executor.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Join</strong>: wait for both futures to return sorted halves.</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Merge</strong>: two-pointer sequential merge of sorted halves into result array.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">🐍 Python Code</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="ty">concurrent.futures</span> <span class="kw">import</span> ThreadPoolExecutor, Future
+<span class="kw">import</span> <span class="ty">threading</span>
+
+<span class="kw">def</span> <span class="fn">merge</span>(left, right):
+    <span class="st">"""Standard two-pointer merge of two sorted lists."""</span>
+    result, i, j = [], <span class="nu">0</span>, <span class="nu">0</span>
+    <span class="kw">while</span> i < <span class="fn">len</span>(left) <span class="kw">and</span> j < <span class="fn">len</span>(right):
+        <span class="kw">if</span> left[i] <= right[j]: result.append(left[i]); i += <span class="nu">1</span>
+        <span class="kw">else</span>:                   result.append(right[j]); j += <span class="nu">1</span>
+    result.extend(left[i:])
+    result.extend(right[j:])
+    <span class="kw">return</span> result
+
+_executor = <span class="kw">None</span>
+
+<span class="kw">def</span> <span class="fn">parallel_merge_sort</span>(arr, threshold=<span class="nu">512</span>):
+    <span class="st">"""Parallel merge sort using shared thread pool."""</span>
+    <span class="kw">global</span> _executor
+    <span class="kw">if</span> <span class="fn">len</span>(arr) <= threshold:
+        <span class="kw">return</span> <span class="fn">sorted</span>(arr)  <span class="cm"># base case: sequential</span>
+    mid = <span class="fn">len</span>(arr) // <span class="nu">2</span>
+    left_f  = _executor.submit(parallel_merge_sort, arr[:mid], threshold)
+    right_f = _executor.submit(parallel_merge_sort, arr[mid:], threshold)
+    <span class="kw">return</span> merge(left_f.result(), right_f.result())
+
+<span class="cm"># ── Example Usage ────────────────────────────────</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    <span class="kw">import</span> <span class="ty">random</span>
+    data = [random.randint(<span class="nu">1</span>, <span class="nu">1000</span>) <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">10000</span>)]
+    <span class="kw">with</span> ThreadPoolExecutor(max_workers=<span class="nu">8</span>) <span class="kw">as</span> ex:
+        _executor = ex
+        result = parallel_merge_sort(data)
+    <span class="fn">print</span>(<span class="st">"Sorted (first 10):"</span>, result[:<span class="nu">10</span>])</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── PARALLEL REDUCTION ─── -->
+  <div class="algo-block" id="algo-red">
+    <div class="algo-header">
+      <h2>Parallel Sum / Min / Max</h2>
+      <p>Reduction trees compute aggregate values (sum, min, max, AND, OR) over an array in O(log n) depth. The array is split into chunks; each chunk is reduced locally, then results are reduced again — a tree of reductions.</p>
+    </div>
+
+    <div class="section-card open">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">📐 Algorithm + Complexity</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="algo-text">
+          <strong>Core idea:</strong> With p processors and n elements, each processor handles n/p elements locally. Local results are combined up a binary tree of depth log p. Total depth = O(n/p + log p).
+        </div>
+        <div class="info-grid" style="margin-top:12px;">
+          <div class="info-box"><div class="ib-label">Work W(n)</div><div class="ib-val">O(n)</div></div>
+          <div class="info-box"><div class="ib-label">Depth T(n)</div><div class="ib-val">O(log n)</div></div>
+          <div class="info-box"><div class="ib-label">Efficiency</div><div class="ib-val">Optimal</div></div>
+          <div class="info-box"><div class="ib-label">Applicable</div><div class="ib-val">Any assoc op</div></div>
+        </div>
+        <div class="steps-list">
+          <div class="step-item"><div class="step-num">1</div><div class="step-content"><strong>Partition</strong> — divide array into p equal chunks of size n/p.</div></div>
+          <div class="step-item"><div class="step-num">2</div><div class="step-content"><strong>Local reduce</strong> — each thread computes partial result over its chunk.</div></div>
+          <div class="step-item"><div class="step-num">3</div><div class="step-content"><strong>Tree combine</strong> — partial results combined pairwise up a log p depth tree.</div></div>
+          <div class="step-item"><div class="step-num">4</div><div class="step-content"><strong>Works for sum, min, max, AND, OR, XOR</strong> — any associative and commutative operator.</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-card">
+      <div class="section-card-head" onclick="toggleSection(this)">
+        <span class="sc-title">🐍 Python Code</span>
+        <span class="sc-arrow">▼</span>
+      </div>
+      <div class="section-card-body">
+        <div class="code-wrap">
+          <div class="code-header"><span class="code-lang">Python</span><button class="copy-btn" onclick="copyCode(this)">copy</button></div>
+          <pre><span class="kw">from</span> <span class="ty">multiprocessing.pool</span> <span class="kw">import</span> Pool
+<span class="kw">import</span> <span class="ty">functools</span>, <span class="ty">operator</span>
+
+<span class="kw">def</span> <span class="fn">chunk_reduce</span>(args):
+    <span class="st">"""Reduce one chunk with given binary operator."""</span>
+    chunk, op = args
+    <span class="kw">return</span> functools.reduce(op, chunk)
+
+<span class="kw">def</span> <span class="fn">parallel_reduce</span>(arr, op=operator.add, workers=<span class="nu">4</span>):
+    <span class="st">"""
+    Generic parallel reduction: sum, min, max, etc.
+    op must be associative (e.g. operator.add, min, max).
+    """</span>
+    n = <span class="fn">len</span>(arr)
+    chunk_size = (n + workers - <span class="nu">1</span>) // workers
+    chunks = [arr[i:i+chunk_size] <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="nu">0</span>, n, chunk_size)]
+
+    <span class="kw">with</span> Pool(processes=workers) <span class="kw">as</span> pool:
+        partials = pool.map(chunk_reduce, [(c, op) <span class="kw">for</span> c <span class="kw">in</span> chunks])
+
+    <span class="kw">return</span> functools.reduce(op, partials)
+
+<span class="cm"># ── Example Usage ────────────────────────────────</span>
+<span class="kw">if</span> __name__ == <span class="st">"__main__"</span>:
+    data = <span class="fn">list</span>(<span class="fn">range</span>(<span class="nu">1</span>, <span class="nu">10001</span>))      <span class="cm"># 1 to 10000</span>
+
+    total = parallel_reduce(data, op=operator.add)
+    minv  = parallel_reduce(data, op=<span class="kw">lambda</span> a,b: a <span class="kw">if</span> a < b <span class="kw">else</span> b)
+    maxv  = parallel_reduce(data, op=<span class="kw">lambda</span> a,b: a <span class="kw">if</span> a > b <span class="kw">else</span> b)
+
+    <span class="fn">print</span>(<span class="fn">f</span><span class="st">"Sum = {total}"</span>)   <span class="cm"># 50005000</span>
+    <span class="fn">print</span>(<span class="fn">f</span><span class="st">"Min = {minv}"</span>)   <span class="cm"># 1</span>
+    <span class="fn">print</span>(<span class="fn">f</span><span class="st">"Max = {maxv}"</span>)   <span class="cm"># 10000</span></pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     VISUALIZATION TAB
+══════════════════════════════════════════ -->
+<div id="tab-viz" class="tab-content">
+
+  <div class="viz-nav">
+    <button class="viz-pill active" onclick="switchViz('bsort')">Bubble Sort</button>
+    <button class="viz-pill" onclick="switchViz('msort')">Merge Sort</button>
+    <button class="viz-pill" onclick="switchViz('red')">Reduction Tree</button>
+    <button class="viz-pill" onclick="switchViz('bfs')">BFS Levels</button>
+  </div>
+
+  <!-- ─── BUBBLE SORT VIZ ─── -->
+  <div class="viz-block active" id="viz-bsort">
+    <div class="viz-canvas-wrap">
+      <div class="viz-title">Odd-Even Transposition Sort</div>
+      <div class="viz-desc">Each round, all odd-indexed pairs (or even-indexed pairs) swap in parallel. Watch elements "bubble" to their correct positions over n rounds.</div>
+      <div class="viz-controls">
+        <button class="viz-btn primary" id="bs-run" onclick="bsStart()">▶ Run</button>
+        <button class="viz-btn" onclick="bsReset()">⟳ Reset</button>
+        <span class="speed-label">Speed</span>
+        <input type="range" class="viz-range" id="bs-speed" min="1" max="10" value="5">
+        <span class="speed-label">Size</span>
+        <input type="range" class="viz-range" id="bs-size" min="8" max="32" step="4" value="16">
+      </div>
+      <div class="canvas-area" style="height:260px;">
+        <canvas id="bs-canvas" width="900" height="260"></canvas>
+      </div>
+      <div class="viz-legend" style="margin-top:10px;">
+        <div class="legend-item"><div class="legend-dot" style="background:#7c5cfc"></div>unsorted</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>comparing</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#ec4899"></div>swapped</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div>sorted</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip">Round: <span id="bs-round">—</span></div>
+        <div class="stat-chip">Phase: <span id="bs-phase">—</span></div>
+        <div class="stat-chip">Swaps: <span id="bs-swaps">0</span></div>
+        <div class="stat-chip">Comparisons: <span id="bs-comps">0</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── MERGE SORT VIZ ─── -->
+  <div class="viz-block" id="viz-msort">
+    <div class="viz-canvas-wrap">
+      <div class="viz-title">Parallel Merge Sort — Division Tree</div>
+      <div class="viz-desc">Watch the array split into halves recursively (divide phase — done in parallel), then merge bottom-up. Each level can be processed simultaneously.</div>
+      <div class="viz-controls">
+        <button class="viz-btn primary" id="ms-run" onclick="msStart()">▶ Run</button>
+        <button class="viz-btn" onclick="msReset()">⟳ Reset</button>
+        <span class="speed-label">Speed</span>
+        <input type="range" class="viz-range" id="ms-speed" min="1" max="10" value="5">
+      </div>
+      <div class="canvas-area" style="height:420px;">
+        <canvas id="ms-canvas" width="900" height="420"></canvas>
+      </div>
+      <div class="viz-legend" style="margin-top:10px;">
+        <div class="legend-item"><div class="legend-dot" style="background:#7c5cfc"></div>divide</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22d3ee"></div>merging</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#34d399"></div>sorted</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip">Phase: <span id="ms-phase">—</span></div>
+        <div class="stat-chip">Level: <span id="ms-level">—</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── REDUCTION TREE VIZ ─── -->
+  <div class="viz-block" id="viz-red">
+    <div class="viz-canvas-wrap">
+      <div class="viz-title">Parallel Reduction Tree (Sum)</div>
+      <div class="viz-desc">Pairs of elements combine at each level. After log₂(n) levels, the root holds the total sum. All additions within each level happen simultaneously.</div>
+      <div class="viz-controls">
+        <button class="viz-btn primary" id="rt-run" onclick="rtStart()">▶ Run</button>
+        <button class="viz-btn" onclick="rtReset()">⟳ Reset</button>
+        <button class="viz-btn" onclick="rtShuffle()">🔀 New Array</button>
+        <select id="rt-op" style="font-family:var(--font-mono);font-size:0.78rem;background:var(--bg3);color:var(--text2);border:1px solid var(--border);border-radius:8px;padding:6px 10px;cursor:pointer;">
+          <option value="sum">Sum</option>
+          <option value="min">Min</option>
+          <option value="max">Max</option>
+        </select>
+      </div>
+      <div class="canvas-area" style="height:340px;">
+        <canvas id="rt-canvas" width="900" height="340"></canvas>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip">Level: <span id="rt-level">—</span></div>
+        <div class="stat-chip">Result: <span id="rt-result">—</span></div>
+        <div class="stat-chip">Depth: <span id="rt-depth">O(log n)</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── BFS LEVELS VIZ ─── -->
+  <div class="viz-block" id="viz-bfs">
+    <div class="viz-canvas-wrap">
+      <div class="viz-title">Parallel BFS — Level-by-Level Frontier</div>
+      <div class="viz-desc">All nodes at the same distance (same frontier/level) are explored in parallel. Click ▶ to watch the frontier expand outward from the root, level by level.</div>
+      <div class="viz-controls">
+        <button class="viz-btn primary" id="bf-run" onclick="bfStart()">▶ Run</button>
+        <button class="viz-btn" onclick="bfReset()">⟳ Reset</button>
+        <span class="speed-label">Speed</span>
+        <input type="range" class="viz-range" id="bf-speed" min="1" max="10" value="5">
+      </div>
+      <div class="canvas-area" style="height:380px;">
+        <canvas id="bf-canvas" width="900" height="380"></canvas>
+      </div>
+      <div class="viz-legend">
+        <div class="legend-item"><div class="legend-dot" style="background:#444"></div>unvisited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#f59e0b"></div>frontier (active)</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#7c5cfc"></div>visited</div>
+        <div class="legend-item"><div class="legend-dot" style="background:#22d3ee"></div>current level</div>
+      </div>
+      <div class="stat-row">
+        <div class="stat-chip">Level: <span id="bf-level">—</span></div>
+        <div class="stat-chip">Frontier size: <span id="bf-fsize">—</span></div>
+        <div class="stat-chip">Visited: <span id="bf-visited">0</span></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     REVISION TAB
+══════════════════════════════════════════ -->
+<div id="tab-revision" class="tab-content">
+
+  <table class="complexity-table">
+    <thead>
+      <tr><th>Algorithm</th><th>Sequential</th><th>Parallel Work W(n)</th><th>Parallel Depth T(n)</th><th>Max Speedup</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>DFS</td><td>O(V+E)</td><td>O(V+E)</td><td>O(diameter)</td><td>V/diameter</td></tr>
+      <tr><td>BFS</td><td>O(V+E)</td><td>O(V+E)</td><td>O(D × Tlvl)</td><td>frontier_size</td></tr>
+      <tr><td>Bubble Sort (O-E)</td><td>O(n²)</td><td>O(n²)</td><td>O(n)</td><td>O(n)</td></tr>
+      <tr><td>Merge Sort</td><td>O(n log n)</td><td>O(n log n)</td><td>O(log² n)</td><td>O(n / log n)</td></tr>
+      <tr><td>Reduction (Sum/Min/Max)</td><td>O(n)</td><td>O(n)</td><td>O(log n)</td><td>O(n / log n)</td></tr>
+    </tbody>
+  </table>
+
+  <div class="rev-card">
+    <div class="rev-head" onclick="toggleRev(this)">
+      <span class="rev-head-title">🔵 Parallel DFS — Quick Revision</span>
+      <span class="rev-arrow">▼</span>
+    </div>
+    <div class="rev-body">
+      <div class="rev-body-inner">
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Definition</strong>: Spawn independent threads for each unvisited subtree; each thread does a local DFS.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Hardest part</strong>: Race conditions on the shared visited set — solve with a <code>threading.Lock()</code>.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Work W(n)</strong>: Same as sequential O(V+E) — parallelism doesn't reduce total work.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Depth T(n)</strong>: O(diameter of graph) — limited by the longest chain of dependencies.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Work stealing</strong>: When one thread finishes early, it "steals" tasks from a busy thread's queue — improves load balance.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Python tool</strong>: <code>ThreadPoolExecutor</code> + <code>executor.submit(dfs_task, node)</code> for non-blocking spawning.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Key insight</strong>: Parallelism only helps on graphs with high branching factor; linear chains cannot be parallelized.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Brent's theorem</strong>: T_p ≤ T_∞ + W/p — time on p processors bounded by depth + work/processors.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Real use</strong>: Web crawlers (crawl independent domains in parallel), game tree search (alpha-beta with parallel subtrees).</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--purple)"></div><div class="rev-point-content"><strong>Limitation</strong>: GIL in CPython limits CPU-bound thread parallelism; use <code>multiprocessing</code> or C-extensions for real speedup.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rev-card">
+    <div class="rev-head" onclick="toggleRev(this)">
+      <span class="rev-head-title">🟢 Parallel BFS — Quick Revision</span>
+      <span class="rev-arrow">▼</span>
+    </div>
+    <div class="rev-body">
+      <div class="rev-body-inner">
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Key concept</strong>: Process all nodes at the same distance (frontier) in parallel, then use a barrier before the next level.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Level-synchronous</strong>: Barrier synchronization after each level ensures correctness — next level only starts after current is fully explored.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Depth T(n)</strong>: O(D × T_level) where D = diameter of graph, T_level = time to expand one frontier level in parallel.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Why BFS parallelizes better than DFS</strong>: BFS has a clear synchronization boundary at each level; DFS has irregular dependency chains.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Race condition</strong>: Multiple threads may try to add same node to next frontier — use <code>set</code> with lock, or CAS (compare-and-swap).</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Python code</strong>: <code>ThreadPoolExecutor</code> + <code>as_completed()</code>; reassign <code>frontier = next_frontier</code> to enforce barrier.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Distributed BFS</strong>: In massive graphs (billions of nodes) partition the graph across machines; inter-node messages instead of shared memory.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Best case</strong>: Wide graphs (large frontier each level) — maximum parallelism exploited.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Worst case</strong>: Linear chain graph (path graph) — frontier = 1 at all times, no parallelism possible.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--mint)"></div><div class="rev-point-content"><strong>Real use</strong>: Social network distance computation, shortest path in maps (Dijkstra-like), web graph crawling.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rev-card">
+    <div class="rev-head" onclick="toggleRev(this)">
+      <span class="rev-head-title">🟣 Parallel Bubble Sort — Quick Revision</span>
+      <span class="rev-arrow">▼</span>
+    </div>
+    <div class="rev-body">
+      <div class="rev-body-inner">
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Algorithm name</strong>: Odd-Even Transposition Sort — a parallel variant of bubble sort on a linear array of processors.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Two alternating phases</strong>: Odd phase compares pairs (1,2), (3,4), (5,6)... | Even phase compares (0,1), (2,3), (4,5)...</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>No data races</strong>: In each phase, disjoint pairs are operated on — no element appears in two pairs, so no locking needed.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Correctness proof</strong>: After exactly n rounds (odd+even alternating), any n-element array is fully sorted — provable via 0-1 principle.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Parallel time</strong>: O(n) rounds × O(1) per round = O(n) total. Sequential bubble sort is O(n²). Speedup = O(n).</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Total work W(n)</strong>: O(n²) — same as sequential. Not work-optimal compared to merge sort.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Barrier needed</strong>: Must complete all swaps in round k before beginning round k+1 — essential for correctness.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Python</strong>: <code>ThreadPoolExecutor</code> + <code>wait(futures)</code> implements the barrier after each round.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Hardware fit</strong>: Ideal for systolic array hardware or SIMD CPUs — every processor does the same compare-swap instruction simultaneously.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--pink)"></div><div class="rev-point-content"><strong>Compare to merge sort</strong>: Bubble sort O(n) depth but O(n²) work; merge sort O(log²n) depth and O(n log n) work — merge sort wins at scale.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rev-card">
+    <div class="rev-head" onclick="toggleRev(this)">
+      <span class="rev-head-title">🔶 Parallel Merge Sort — Quick Revision</span>
+      <span class="rev-arrow">▼</span>
+    </div>
+    <div class="rev-body">
+      <div class="rev-body-inner">
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Divide phase</strong>: Trivially parallel — left and right halves are sorted by independent threads simultaneously.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Recurrence</strong>: T(n) = T(n/2) + O(n) sequential merge → T(n) = O(n). With parallel merge: T(n) = T(n/2) + O(log²n) → T(n) = O(log²n).</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Work W(n)</strong>: O(n log n) — same as sequential merge sort. Work-optimal for comparison-based sorting.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Depth T(n)</strong>: O(log² n) with parallel merge (using binary search partitioning). This is nearly optimal.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Threshold</strong>: Use sequential sort for subarrays below ~512 elements — avoids thread-spawning overhead for tiny chunks.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Python code</strong>: <code>executor.submit(parallel_merge_sort, arr[:mid])</code> forks left and right; <code>.result()</code> joins them.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Fork-join model</strong>: Classic parallel pattern — fork (submit subtasks), compute, join (collect results), merge.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Practical speedup</strong>: With p processors, T_p ≈ O(n log n / p + log² n). Speedup ≈ p for large n.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Space</strong>: O(n log n) — each level of recursion needs O(n) auxiliary space; log n levels total.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--blue)"></div><div class="rev-point-content"><strong>Real use</strong>: Standard library sort implementations in multi-core environments (e.g. Java's Arrays.parallelSort).</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="rev-card">
+    <div class="rev-head" onclick="toggleRev(this)">
+      <span class="rev-head-title">🔷 Parallel Reduction — Quick Revision</span>
+      <span class="rev-arrow">▼</span>
+    </div>
+    <div class="rev-body">
+      <div class="rev-body-inner">
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Reduction tree</strong>: Binary tree of operations. At each level, pairs of values are combined simultaneously; depth = log₂(n) levels.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Work optimal</strong>: W(n) = O(n) — same as the sequential loop. T(n) = O(log n). This is ideal.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Requirement</strong>: Operator must be associative — sum, min, max, AND, OR, XOR all qualify. Non-associative ops cannot use this pattern.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Two-step pattern</strong>: (1) Each worker reduces its chunk locally O(n/p). (2) p partial results are reduced in O(log p). Total: O(n/p + log p).</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Python code</strong>: <code>multiprocessing.Pool.map(chunk_reduce, chunks)</code> → <code>functools.reduce(op, partials)</code>.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Prefix sum (scan)</strong>: Related operation. Inclusive scan gives cumulative totals at each index — also O(n) work, O(log n) depth.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>GPU reduction</strong>: Massively parallel reduction uses thousands of CUDA threads; tree reduction done in shared memory per block.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Real use</strong>: MapReduce (Hadoop) — the Reduce phase is literally a parallel reduction. Also used in deep learning for gradient aggregation.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>Commutative?</strong>: If op is also commutative, elements can be paired in any order → better load balancing in distributed settings.</div></div>
+        <div class="rev-point"><div class="rev-dot" style="background:var(--cyan)"></div><div class="rev-point-content"><strong>NumPy</strong>: <code>np.sum(arr)</code> already uses SIMD parallel reduction internally — transparent to the programmer.</div></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ═══════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelector('[data-tab="' + tab + '"]').classList.add('active');
+}
+
+// ═══════════════════════════════════════
+// CHECKLIST
+// ═══════════════════════════════════════
+const secTotals = { dfs:6, bfs:6, bsort:5, msort:6, red:5 };
+const grandTotal = Object.values(secTotals).reduce((a,b)=>a+b,0);
+
+function updateTodo() {
+  let grand = 0;
+  for (const sec in secTotals) {
+    const checks = document.querySelectorAll(`.todo-check-box[data-sec="${sec}"]`);
+    const done = [...checks].filter(c=>c.checked).length;
+    const total = secTotals[sec];
+    const bar = document.getElementById(`pbar-${sec}`);
+    if(bar) bar.style.width = (done/total*100)+'%';
+    const lbl = document.getElementById(`plabel-${sec}`);
+    if(lbl) lbl.textContent = `${done} / ${total}`;
+    grand += done;
+  }
+  document.getElementById('oc-bar').style.width = (grand/grandTotal*100)+'%';
+  document.getElementById('oc-count').textContent = `${grand} / ${grandTotal} done`;
+}
+updateTodo();
+
+// ═══════════════════════════════════════
+// ALGO TAB
+// ═══════════════════════════════════════
+function switchAlgo(id) {
+  document.querySelectorAll('.algo-block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.algo-pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById('algo-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+
+function toggleSection(head) {
+  head.closest('.section-card').classList.toggle('open');
+}
+
+function copyCode(btn) {
+  const pre = btn.closest('.code-wrap').querySelector('pre');
+  navigator.clipboard.writeText(pre.innerText).then(()=>{
+    btn.textContent='copied!';
+    setTimeout(()=>btn.textContent='copy',2000);
+  });
+}
+
+// ═══════════════════════════════════════
+// VIZ TAB
+// ═══════════════════════════════════════
+function switchViz(id) {
+  document.querySelectorAll('.viz-block').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.viz-pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById('viz-'+id).classList.add('active');
+  event.target.classList.add('active');
+  if(id==='bsort') bsReset();
+  if(id==='msort') msReset();
+  if(id==='red')   rtReset();
+  if(id==='bfs')   bfReset();
+}
+
+// ─── COLORS ───
+const C = {
+  purple:'#7c5cfc', blue:'#3b82f6', cyan:'#22d3ee',
+  mint:'#34d399', amber:'#f59e0b', pink:'#ec4899',
+  gray:'#2a2845', dimgray:'#1a1830', text:'#e2e0f5', text2:'#9d9bbf'
+};
+
+function fitCanvas(canvas) {
+  const w = canvas.parentElement.clientWidth;
+  const h = parseInt(canvas.getAttribute('height'));
+  canvas.style.width = w+'px';
+  canvas.style.height = h+'px';
+  canvas.width = w * devicePixelRatio;
+  canvas.height = h * devicePixelRatio;
+}
+
+// ─── BUBBLE SORT VIZ ───
+let bsArr=[], bsRound=0, bsRunning=false, bsTimer=null, bsSwapCount=0, bsCompCount=0;
+let bsHighlight=[], bsSwapped=[], bsSorted=[];
+
+function bsMakeArr() {
+  const n = parseInt(document.getElementById('bs-size').value);
+  bsArr = Array.from({length:n},(_,i)=>Math.floor(Math.random()*90)+10);
+  bsRound=0; bsSwapCount=0; bsCompCount=0; bsHighlight=[]; bsSwapped=[]; bsSorted=[];
+  document.getElementById('bs-round').textContent='—';
+  document.getElementById('bs-phase').textContent='—';
+  document.getElementById('bs-swaps').textContent='0';
+  document.getElementById('bs-comps').textContent='0';
+}
+
+function bsDraw() {
+  const canvas = document.getElementById('bs-canvas');
+  fitCanvas(canvas);
+  const dpr = devicePixelRatio;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width/dpr, H = canvas.height/dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const n = bsArr.length;
+  const bw = (W-40)/(n+1);
+  const maxH = H-60;
+  const maxV = Math.max(...bsArr);
+  for(let i=0;i<n;i++) {
+    const bh = (bsArr[i]/maxV)*maxH;
+    const x = 20+i*(bw+1);
+    const y = H-30-bh;
+    let col = C.purple;
+    if(bsSorted.includes(i)) col=C.mint;
+    else if(bsSwapped.includes(i)) col=C.pink;
+    else if(bsHighlight.includes(i)) col=C.amber;
+    ctx.fillStyle=col;
+    ctx.beginPath();
+    ctx.roundRect(x,y,bw,bh,3);
+    ctx.fill();
+    if(bw>18) {
+      ctx.fillStyle=C.text;
+      ctx.font=`bold ${Math.min(10,bw-2)}px monospace`;
+      ctx.textAlign='center';
+      ctx.fillText(bsArr[i],x+bw/2,H-15);
+    }
+  }
+}
+
+function bsReset() {
+  clearTimeout(bsTimer); bsRunning=false;
+  document.getElementById('bs-run').textContent='▶ Run';
+  bsMakeArr(); bsDraw();
+}
+bsMakeArr();
+setTimeout(()=>{bsDraw();},100);
+
+function bsStep() {
+  const n = bsArr.length;
+  if(bsRound>=n) {
+    bsSorted=Array.from({length:n},(_,i)=>i);
+    bsHighlight=[]; bsSwapped=[];
+    bsDraw(); bsRunning=false;
+    document.getElementById('bs-run').textContent='▶ Run';
+    return;
+  }
+  const phase = bsRound%2===1 ? 'odd':'even';
+  const start = bsRound%2===1 ? 1:0;
+  document.getElementById('bs-round').textContent=bsRound+1;
+  document.getElementById('bs-phase').textContent=phase;
+  bsHighlight=[]; bsSwapped=[];
+  for(let i=start;i<n-1;i+=2) {
+    bsHighlight.push(i,i+1);
+    bsCompCount++;
+    if(bsArr[i]>bsArr[i+1]) {
+      [bsArr[i],bsArr[i+1]]=[bsArr[i+1],bsArr[i]];
+      bsSwapped.push(i,i+1);
+      bsSwapCount++;
+    }
+  }
+  document.getElementById('bs-swaps').textContent=bsSwapCount;
+  document.getElementById('bs-comps').textContent=bsCompCount;
+  bsRound++;
+  bsDraw();
+}
+
+function bsStart() {
+  if(bsRunning) { clearTimeout(bsTimer); bsRunning=false; document.getElementById('bs-run').textContent='▶ Run'; return; }
+  if(bsRound>=bsArr.length) bsReset();
+  bsRunning=true;
+  document.getElementById('bs-run').textContent='⏸ Pause';
+  function loop() {
+    if(!bsRunning) return;
+    bsStep();
+    if(bsRunning) {
+      const spd = parseInt(document.getElementById('bs-speed').value);
+      bsTimer = setTimeout(loop, 800-spd*70);
+    }
+  }
+  loop();
+}
+
+// ─── MERGE SORT VIZ ───
+let msArr=[], msPhases=[], msPhaseIdx=0, msRunning=false, msTimer=null;
+
+function msReset() {
+  clearTimeout(msTimer); msRunning=false;
+  document.getElementById('ms-run').textContent='▶ Run';
+  msArr=[28,15,42,7,31,19,55,3,44,22,11,38];
+  msPhases=[]; msPhaseIdx=0;
+  computemsPhases([...msArr],0,msArr.length,0);
+  document.getElementById('ms-phase').textContent='—';
+  document.getElementById('ms-level').textContent='—';
+  msDraw(null);
+}
+
+function computemsPhases(arr,lo,hi,depth) {
+  if(hi-lo<=1) return;
+  const mid=Math.floor((lo+hi)/2);
+  msPhases.push({type:'divide',lo,hi,mid,depth,arr:[...arr]});
+  computemsPhases(arr,lo,mid,depth+1);
+  computemsPhases(arr,mid,hi,depth+1);
+  const merged=[...arr];
+  let i=lo,j=mid,k=lo;
+  const tmpA=[...arr.slice(lo,mid)], tmpB=[...arr.slice(mid,hi)];
+  let a=0,b=0;
+  while(a<tmpA.length&&b<tmpB.length) merged[k++]=(tmpA[a]<=tmpB[b]?tmpA[a++]:tmpB[b++]);
+  while(a<tmpA.length) merged[k++]=tmpA[a++];
+  while(b<tmpB.length) merged[k++]=tmpB[b++];
+  for(let x=lo;x<hi;x++) arr[x]=merged[x];
+  msPhases.push({type:'merge',lo,hi,mid,depth,arr:[...arr]});
+}
+
+function msDraw(phase) {
+  const canvas=document.getElementById('ms-canvas');
+  fitCanvas(canvas);
+  const dpr=devicePixelRatio;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width/dpr,H=canvas.height/dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const n=msArr.length;
+  const bw=(W-40)/n;
+  const maxH=H-80;
+  const initialArr=[28,15,42,7,31,19,55,3,44,22,11,38];
+  const drawArr=phase?phase.arr:initialArr;
+  const maxV=60;
+  for(let i=0;i<n;i++){
+    const bh=(drawArr[i]/maxV)*maxH*0.7;
+    const x=20+i*bw;
+    const y=H-50-bh;
+    let col=C.purple;
+    if(phase){
+      if(i>=phase.lo&&i<phase.hi) col=phase.type==='merge'?C.cyan:C.blue;
+      if(i<phase.lo||i>=phase.hi) col=C.gray;
+    }
+    ctx.fillStyle=col;
+    ctx.beginPath();
+    ctx.roundRect(x+1,y,bw-2,bh,3);
+    ctx.fill();
+    ctx.fillStyle=C.text;
+    ctx.font=`bold 10px monospace`;
+    ctx.textAlign='center';
+    ctx.fillText(drawArr[i],x+bw/2,H-35);
+  }
+  if(phase){
+    ctx.strokeStyle=phase.type==='merge'?C.cyan:C.blue;
+    ctx.lineWidth=2;
+    ctx.setLineDash([4,3]);
+    const x1=20+phase.lo*bw;
+    const x2=20+phase.hi*bw;
+    ctx.beginPath();
+    ctx.moveTo(x1,H-25);
+    ctx.lineTo(x2,H-25);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle=phase.type==='merge'?C.cyan:C.blue;
+    ctx.font='bold 11px monospace';
+    ctx.textAlign='center';
+    ctx.fillText(`[${phase.lo}..${phase.hi-1}]`,(x1+x2)/2,H-14);
+  }
+}
+
+function msStart() {
+  if(msRunning){ clearTimeout(msTimer); msRunning=false; document.getElementById('ms-run').textContent='▶ Run'; return; }
+  if(msPhaseIdx>=msPhases.length) msReset();
+  msRunning=true;
+  document.getElementById('ms-run').textContent='⏸ Pause';
+  function loop() {
+    if(!msRunning) return;
+    if(msPhaseIdx>=msPhases.length){ msRunning=false; document.getElementById('ms-run').textContent='▶ Run'; return; }
+    const p=msPhases[msPhaseIdx++];
+    document.getElementById('ms-phase').textContent=p.type;
+    document.getElementById('ms-level').textContent=p.depth;
+    msDraw(p);
+    const spd=parseInt(document.getElementById('ms-speed').value);
+    msTimer=setTimeout(loop,900-spd*80);
+  }
+  loop();
+}
+setTimeout(()=>{ msReset(); },200);
+
+// ─── REDUCTION TREE VIZ ───
+let rtArr=[], rtLevels=[], rtLevelIdx=0, rtRunning=false, rtTimer=null;
+
+function rtMakeArr() {
+  rtArr=Array.from({length:8},()=>Math.floor(Math.random()*40)+5);
+}
+
+function rtShuffle() { rtMakeArr(); rtBuildLevels(); rtDraw(null,-1); }
+
+function rtBuildLevels() {
+  const op=document.getElementById('rt-op').value;
+  let cur=[...rtArr];
+  rtLevels=[{vals:[...cur]}];
+  while(cur.length>1) {
+    const next=[];
+    for(let i=0;i<cur.length;i+=2) {
+      if(i+1<cur.length) {
+        let v;
+        if(op==='sum') v=cur[i]+cur[i+1];
+        else if(op==='min') v=Math.min(cur[i],cur[i+1]);
+        else v=Math.max(cur[i],cur[i+1]);
+        next.push(v);
+      } else next.push(cur[i]);
+    }
+    cur=next;
+    rtLevels.push({vals:[...cur]});
+  }
+}
+
+function rtDraw(activeLvl, prevLvl) {
+  const canvas=document.getElementById('rt-canvas');
+  fitCanvas(canvas);
+  const dpr=devicePixelRatio;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width/dpr,H=canvas.height/dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const totalLvls=rtLevels.length;
+  const lvlH=(H-60)/totalLvls;
+  for(let li=0;li<totalLvls;li++) {
+    const lvlVals=rtLevels[li].vals;
+    const n=lvlVals.length;
+    const y=H-30-li*lvlH;
+    const spacing=W/n;
+    for(let i=0;i<n;i++) {
+      const cx=spacing*(i+0.5);
+      let col=C.gray;
+      if(activeLvl!==null&&li===activeLvl) col=C.cyan;
+      else if(activeLvl!==null&&li<activeLvl) col=C.mint;
+      else if(li===0) col=C.purple;
+      ctx.fillStyle=col;
+      ctx.beginPath();
+      ctx.roundRect(cx-22,y-20,44,34,6);
+      ctx.fill();
+      ctx.fillStyle=C.text;
+      ctx.font='bold 12px monospace';
+      ctx.textAlign='center';
+      ctx.fillText(lvlVals[i],cx,y+2);
+      if(li<totalLvls-1&&activeLvl!==null&&li<activeLvl) {
+        const parentN=rtLevels[li+1].vals.length;
+        const pspacing=W/parentN;
+        const pi=Math.floor(i/2);
+        const px=pspacing*(pi+0.5);
+        const py=y-lvlH;
+        ctx.strokeStyle=C.text2;
+        ctx.lineWidth=1;
+        ctx.setLineDash([3,3]);
+        ctx.beginPath();
+        ctx.moveTo(cx,y-20);
+        ctx.lineTo(px,py+14);
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+    ctx.fillStyle=C.text2;
+    ctx.font='10px monospace';
+    ctx.textAlign='left';
+    ctx.fillText(`L${li}`,5,y+2);
+  }
+}
+
+function rtReset() {
+  clearTimeout(rtTimer); rtRunning=false;
+  document.getElementById('rt-run').textContent='▶ Run';
+  rtMakeArr(); rtBuildLevels(); rtLevelIdx=0;
+  document.getElementById('rt-level').textContent='—';
+  document.getElementById('rt-result').textContent='—';
+  rtDraw(null,-1);
+}
+
+function rtStart() {
+  if(rtRunning){ clearTimeout(rtTimer); rtRunning=false; document.getElementById('rt-run').textContent='▶ Run'; return; }
+  rtBuildLevels(); rtLevelIdx=0;
+  rtRunning=true;
+  document.getElementById('rt-run').textContent='⏸ Pause';
+  function loop() {
+    if(!rtRunning) return;
+    if(rtLevelIdx>=rtLevels.length){ 
+      rtRunning=false; document.getElementById('rt-run').textContent='▶ Run';
+      document.getElementById('rt-result').textContent=rtLevels[rtLevels.length-1].vals[0];
+      return;
+    }
+    const active=rtLevelIdx;
+    document.getElementById('rt-level').textContent=active;
+    rtDraw(active,-1);
+    rtLevelIdx++;
+    rtTimer=setTimeout(loop,900);
+  }
+  loop();
+}
+setTimeout(()=>{ rtReset(); },300);
+
+// ─── BFS VIZ ───
+const bfGraph={
+  0:[1,2,3],1:[4,5],2:[5,6],3:[7],
+  4:[8],5:[8,9],6:[9,10],7:[10],
+  8:[],9:[],10:[]
+};
+const bfPos={
+  0:[450,40],
+  1:[220,120],2:[450,120],3:[680,120],
+  4:[130,220],5:[320,220],6:[560,220],7:[780,220],
+  8:[90,320],9:[380,320],10:[700,320]
+};
+let bfLevels=[[0],[1,2,3],[4,5,6,7],[8,9,10]];
+let bfLevelIdx=0, bfVisited=new Set(), bfRunning=false, bfTimer=null;
+
+function bfReset() {
+  clearTimeout(bfTimer); bfRunning=false;
+  document.getElementById('bf-run').textContent='▶ Run';
+  bfLevelIdx=0; bfVisited=new Set();
+  document.getElementById('bf-level').textContent='—';
+  document.getElementById('bf-fsize').textContent='—';
+  document.getElementById('bf-visited').textContent='0';
+  bfDraw([],[]);
+}
+
+function bfDraw(frontier, active) {
+  const canvas=document.getElementById('bf-canvas');
+  fitCanvas(canvas);
+  const dpr=devicePixelRatio;
+  const ctx=canvas.getContext('2d');
+  const W=canvas.width/dpr,H=canvas.height/dpr;
+  ctx.setTransform(dpr,0,0,dpr,0,0);
+  ctx.clearRect(0,0,W,H);
+  const scaleX=W/900,scaleY=H/380;
+  function pos(id){ return [bfPos[id][0]*scaleX,bfPos[id][1]*scaleY+20]; }
+  // draw edges
+  for(const [u,neighbors] of Object.entries(bfGraph)) {
+    for(const v of neighbors) {
+      const [x1,y1]=pos(parseInt(u));
+      const [x2,y2]=pos(v);
+      ctx.strokeStyle='rgba(120,100,255,0.18)';
+      ctx.lineWidth=1.5;
+      ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.stroke();
+    }
+  }
+  // draw nodes
+  for(let id=0;id<11;id++) {
+    const [cx,cy]=pos(id);
+    let col=C.dimgray;
+    if(bfVisited.has(id)&&!frontier.includes(id)) col=C.purple;
+    if(frontier.includes(id)) col=C.amber;
+    if(active.includes(id)) col=C.cyan;
+    ctx.fillStyle=col;
+    ctx.beginPath(); ctx.arc(cx,cy,22,0,Math.PI*2); ctx.fill();
+    ctx.strokeStyle=col==='#1a1830'?'rgba(120,100,255,0.25)':'rgba(255,255,255,0.25)';
+    ctx.lineWidth=1.5; ctx.stroke();
+    ctx.fillStyle=C.text;
+    ctx.font='bold 13px monospace';
+    ctx.textAlign='center'; ctx.textBaseline='middle';
+    ctx.fillText(id,cx,cy);
+  }
+}
+
+function bfStart() {
+  if(bfRunning){ clearTimeout(bfTimer); bfRunning=false; document.getElementById('bf-run').textContent='▶ Run'; return; }
+  if(bfLevelIdx>=bfLevels.length) bfReset();
+  bfRunning=true;
+  document.getElementById('bf-run').textContent='⏸ Pause';
+  function loop() {
+    if(!bfRunning) return;
+    if(bfLevelIdx>=bfLevels.length){ bfRunning=false; document.getElementById('bf-run').textContent='▶ Run'; return; }
+    const frontier=bfLevels[bfLevelIdx];
+    frontier.forEach(n=>bfVisited.add(n));
+    document.getElementById('bf-level').textContent=bfLevelIdx;
+    document.getElementById('bf-fsize').textContent=frontier.length;
+    document.getElementById('bf-visited').textContent=bfVisited.size;
+    bfDraw(frontier, frontier);
+    bfLevelIdx++;
+    const spd=parseInt(document.getElementById('bf-speed').value);
+    bfTimer=setTimeout(loop,1000-spd*85);
+  }
+  loop();
+}
+setTimeout(()=>{ bfReset(); },400);
+
+// ═══════════════════════════════════════
+// REVISION
+// ═══════════════════════════════════════
+function toggleRev(head) {
+  head.closest('.rev-card').classList.toggle('open');
+}
+
+// Redraw canvases on resize
+window.addEventListener('resize', ()=>{
+  bsDraw(); msDraw(null); rtDraw(null,-1); bfDraw([],[]);
+});
+</script>
+</body>
+</html>
